@@ -1,16 +1,20 @@
 {{ define "content" }}
 <main>
-        <form action="/" method="GET">
-            <label for="search-input">Search query</label>
-            <input id="search-input" name="q" type="text" value="{{ .query }}">
+        <form class="search" action="/" method="GET">
+            <div class="search-query">
+                <label for="search-input">Search query</label>
+                <input id="search-input" name="q" type="text" value="{{ .query }}">
+            </div>
 
-            <label for="language">Language</label>
-            <select id="language" name="language">
-                <option value="en" {{ if eq .language "en" }}selected{{ end }}>English</option>
-                <option value="da" {{ if eq .language "da" }}selected{{ end }}>Dansk</option>
-            </select>
+            <div>
+                <label for="language">Language</label>
+                <select id="language" name="language">
+                    <option value="en" {{ if eq .language "en" }}selected{{ end }}>English</option>
+                    <option value="da" {{ if eq .language "da" }}selected{{ end }}>Dansk</option>
+                </select>
+            </div>
 
-            <button type="submit">Search</button>
+            <button id="search-button" type="submit">Search</button>
         </form>
 
         {{ if .error }}
@@ -21,7 +25,7 @@
         <h2>Results for: {{ .query }}</h2>
 
         {{ if .results }}
-        <ul>
+        <ul class="results">
             {{ range .results }}
             <li>
                 <a href="{{ .URL }}">{{ .Title }}</a>

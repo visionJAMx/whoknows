@@ -4,7 +4,7 @@
 
   <p role="alert" data-role="form-error"{{ if not .error }} hidden{{ end }}>{{ .error }}</p>
 
-  <form id="register-form" action="/api/register" method="POST">
+  <form id="register-form" class="form" action="/api/register" method="POST">
     <div>
       <label for="username">Username</label>
       <input
