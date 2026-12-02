@@ -12,20 +12,23 @@
     <div class="navigation">
       <nav>
         <h1><a id="nav-logo" href="/">¿Who Knows?</a></h1>
-        {{if .hasSession}}
-        <button id="nav-logout" type="button">Log out</button>
-        <script>
-          document.getElementById("nav-logout").addEventListener("click", async () => {
-            const response = await fetch("/api/logout");
+        <div class="nav-actions">
+          {{if .hasSession}}
+          <button id="nav-logout" type="button">Log out</button>
+          <script>
+            document.getElementById("nav-logout").addEventListener("click", async () => {
+              const response = await fetch("/api/logout");
 
-            if (response.ok) {
-              window.location.href = "/";
-            }
-          });
-        </script>
-        {{ else }}
-        <button id="nav-login" type="button"><a href="/login">Log in</a></button>
-        {{ end }}
+              if (response.ok) {
+                window.location.href = "/";
+              }
+            });
+          </script>
+          {{ else }}
+          <a id="nav-login" class="button" href="/login">Log in</a>
+          <a id="nav-register" class="button" href="/register">Register</a>
+          {{ end }}
+        </div>
       </nav>
     </div>
     <div class="body">{{ template "content" . }}</div>
